@@ -1,0 +1,10 @@
+echo "🔍 Running type checks before push..."
+
+pnpm turbo run type-check --concurrency=1
+
+if [ $? -ne 0 ]; then
+  echo "❌ Type checks failed. Push aborted."
+  exit 1
+fi
+
+echo "✅ Type checks passed! Proceeding with push."

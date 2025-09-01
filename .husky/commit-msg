@@ -1,0 +1,21 @@
+# pnpm exec commitlint --from=HEAD~1 --to=HEAD
+
+pnpm exec commitlint --edit "$1"
+status=$?
+
+if [ $status -ne 0 ]; then
+  echo "❌ Invalid commit message format."
+  echo ""
+  echo "✅ Allowed formats (single-line commits):"
+  echo "  feat: add new dashboard component"
+  echo "  fix: resolve login crash"
+  echo "  fix: resolve login crash. fixes #30"
+  echo "  docs: update API guide. closes #101"
+  echo ""
+  echo "👉 Use a type (feat, fix, docs, etc.), short description, and optionally 'fixes|closes #<issue>'"
+  exit 1
+fi
+
+echo "✅ Commit message is valid!"
+
+

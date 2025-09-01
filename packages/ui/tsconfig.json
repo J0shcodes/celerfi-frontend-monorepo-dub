@@ -1,0 +1,28 @@
+{
+  "extends": "../../tsconfig.json",
+
+  "compilerOptions": {
+    // Library-specific settings
+    "declaration": true,
+    "declarationMap": true,
+    "outDir": "./dist",
+    "rootDir": "./src",
+
+    // Build optimization
+    "incremental": true,
+    "tsBuildInfoFile": "./dist/.tsbuildinfo",
+
+    // Package-specific paths
+    "baseUrl": "./src",
+    "paths": {
+      "@/*": ["./*"]
+      // Can still reference other packages
+      //   "@celerfi/types": ["../../packages/types/src"],
+      //   "@celerfi/utils": ["../../packages/utils/src"]
+    }
+  },
+
+  "include": ["src/**/*"],
+
+  "exclude": ["node_modules", "dist", "**/*.test.ts", "**/*.test.tsx", "**/*.stories.tsx"]
+}
