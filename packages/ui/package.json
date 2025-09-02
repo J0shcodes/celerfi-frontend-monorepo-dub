@@ -1,5 +1,5 @@
 {
-  "name": "@celerfi-frontend-monorepo/ui",
+  "name": "@celerfi/ui",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",

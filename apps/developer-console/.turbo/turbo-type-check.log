@@ -1,0 +1,3 @@
+[?9001h[?1004h[?25l[2J[m[H]0;C:\WINDOWS\system32\cmd.exe [?25h[?25l
+> @celerfi-frontend-monorepo/developer-console@0.1.0 type-check C:\Users\PC\Documents\dephalabs\celerfi-frontend-monorepo\apps\developer-console
+> tsc --noEmit[7;1H[?25h[?9001l[?1004l

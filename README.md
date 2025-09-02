@@ -146,49 +146,50 @@ celerfi-platform/
 
 ```bash
 # Development
-pnpm dev                    # Start all services
-pnpm dev --filter=main      # Start specific service
-pnpm build                  # Build all applications
-pnpm build --filter=ui      # Build specific package
+pnpm dev                            # Start all services
+pnpm dev --filter=main              # Start specific app service
+pnpm dev --filter=@celerfi/ui       # start specific package
+pnpm build                          # Build all applications
+pnpm build --filter=@celerfi/ui     # Build specific package
 
 # Code Quality
-pnpm lint                   # Lint and fix all code
-pnpm lint:check            # Check linting without fixing
-pnpm format                # Format code with Prettier
-pnpm type-check            # TypeScript type checking
+pnpm lint                           # Lint and fix all code
+pnpm lint:check                     # Check linting without fixing
+pnpm format                         # Format code with Prettier
+pnpm type-check                     # TypeScript type checking
 
 # Testing
-pnpm test                  # Run unit tests
-pnpm test:watch           # Run tests in watch mode
-pnpm test:e2e             # Run end-to-end tests
-pnpm test:coverage        # Run tests with coverage
+pnpm test                           # Run unit tests
+pnpm test:watch                     # Run tests in watch mode
+pnpm test:e2e                       # Run end-to-end tests
+pnpm test:coverage                  # Run tests with coverage
 
 # Package Management
-pnpm clean                # Clean build artifacts
-pnpm update               # Update dependencies
+pnpm clean                          # Clean build artifacts
+pnpm update                         # Update dependencies
 ```
 
 ### Working with Packages
 
 ```bash
 # Add dependency to specific app
-pnpm add react-query --filter=rpc-dashboard
+pnpm add react-query --filter=developer-console
 
 # Add dependency to root (workspace-wide)
 pnpm add -w eslint
 
 # Add shared package to an app
-pnpm add @celerfi/ui --filter=main-platform
+pnpm add @celerfi/ui --filter=main
 
 # Run command in specific package
-pnpm --filter=ui build
+pnpm --filter=@celerfi/ui build
 ```
 
 ### Environment Variables
 
 Each app requires environment variables. Copy `.env.example` to `.env.local` in each app directory and configure:
 
-```bash
+<!-- ```bash
 # API Configuration
 NEXT_PUBLIC_API_BASE_URL=https://api.celerfi.network
 NEXT_PUBLIC_WS_BASE_URL=wss://ws.celerfi.network
@@ -202,7 +203,7 @@ NEXT_PUBLIC_SHIELD_API_URL=https://api.celerfi.network/shield
 # Authentication
 NEXTAUTH_SECRET=your-secret-key
 NEXTAUTH_URL=http://localhost:3000
-```
+``` -->
 
 ## 🎨 UI Development
 
@@ -228,11 +229,9 @@ export function Dashboard() {
 Each service has its own color theme:
 
 ```tsx
-// Service-specific colors are available in Tailwind
-<div className="bg-rpc-500">RPC Service</div>      // Blue
-<div className="bg-indexer-500">Indexer</div>      // Green
-<div className="bg-portal-500">Portal</div>        // Purple
-<div className="bg-shield-500">Shield</div>        // Red
+// Brand-specific colors are available in Tailwind
+<div className="bg-brand-purple">RPC Service</div>
+<div className="bg-brand-dark">Indexer</div>
 ```
 
 ### Adding New Components
@@ -260,7 +259,7 @@ CelerFi uses a unified authentication system:
 4. **Redirect back** to intended service with session
 5. **Cross-domain session** established across all services
 
-```tsx
+<!-- ```tsx
 // Using auth in components
 import { useAuth } from "@celerfi/auth"
 
@@ -273,9 +272,9 @@ export function Dashboard() {
 
   return <DashboardContent user={user} />
 }
-```
+``` -->
 
-## 📊 API Integration
+<!-- ## 📊 API Integration
 
 ### API Clients
 
@@ -294,9 +293,9 @@ export function RPCMetrics() {
 
   return <MetricsChart data={metrics} />
 }
-```
+``` -->
 
-### Cross-Service Communication
+<!-- ### Cross-Service Communication
 
 Services can share context and navigate between each other:
 
@@ -313,7 +312,7 @@ export function BridgeTransaction() {
     })
   }
 }
-```
+``` -->
 
 ## 🧪 Testing
 
@@ -324,7 +323,7 @@ export function BridgeTransaction() {
 pnpm test
 
 # Run tests for specific package
-pnpm test --filter=ui
+pnpm test --filter=@celerfi/ui
 
 # Run tests in watch mode
 pnpm test:watch
@@ -362,7 +361,7 @@ E2E tests cover:
 - ✅ Complete user journeys
 - ✅ Service-specific functionality
 
-## 📱 Browser Extension
+<!-- ## 📱 Browser Extension
 
 The CelerFi browser extension provides real-time security monitoring:
 
@@ -375,7 +374,7 @@ pnpm build --filter=browser-extension
 # 2. Enable Developer mode
 # 3. Click "Load unpacked"
 # 4. Select apps/browser-extension/dist
-```
+``` -->
 
 ## 🚀 Deployment
 
@@ -386,14 +385,14 @@ pnpm build --filter=browser-extension
 pnpm build
 
 # Build specific application
-pnpm build --filter=main-platform
+pnpm build --filter=main
 
 # Build all packages first, then apps
 pnpm build:packages
 pnpm build:apps
 ```
 
-### Environment-Specific Builds
+<!-- ### Environment-Specific Builds
 
 ```bash
 # Staging build
@@ -401,9 +400,9 @@ NODE_ENV=staging pnpm build
 
 # Production build
 NODE_ENV=production pnpm build
-```
+``` -->
 
-### Docker Deployment
+<!-- ### Docker Deployment
 
 Each app includes a Dockerfile for containerized deployment:
 
@@ -413,7 +412,7 @@ docker build -f apps/main-platform/Dockerfile -t celerfi-main-platform .
 
 # Run container
 docker run -p 3000:3000 celerfi-main-platform
-```
+``` -->
 
 ## 📈 Performance
 
@@ -421,8 +420,8 @@ docker run -p 3000:3000 celerfi-main-platform
 
 ```bash
 # Analyze bundle size
-pnpm build --filter=main-platform
-cd apps/main-platform
+pnpm build --filter=main
+cd apps/main
 npm run analyze
 ```
 
@@ -456,7 +455,7 @@ pnpm type-check
 pnpm build:packages
 ```
 
-**Port conflicts:**
+<!-- **Port conflicts:**
 
 ```bash
 # Kill processes on ports 3000-3005
@@ -469,7 +468,7 @@ lsof -ti:3000 | xargs kill -9
 # Reinstall Husky
 pnpm exec husky install
 chmod +x .husky/*
-```
+``` -->
 
 ### Development Tips
 
@@ -481,7 +480,7 @@ chmod +x .husky/*
 
 ## 🤝 Contributing
 
-Please read [CONTRIBUTING.md](./CONTRIBUTING.md) for detailed information on our development process, code standards, and how to submit contributions.
+Please read [CONTRIBUTING.md](https://github.com/dephalabs/celerfi-frontend-monorepo/blob/main/CONTRIBUTING.md) for detailed information on our development process, code standards, and how to submit contributions.
 
 ## 📄 License
 
@@ -490,9 +489,9 @@ This project is proprietary software. All rights reserved.
 ## 🆘 Support
 
 - **Documentation**: [docs.celerfi.network](https://docs.celerfi.network)
-- **Developer Chat**: [Discord](https://discord.gg/celerfi)
-- **Issues**: [GitHub Issues](https://github.com/celerfi/platform/issues)
-- **Email**: dev-support@celerfi.network
+- **Developer Chat**: [Discord](https://discord.com/invite/Ac2NCRQG)
+- **Issues**: [GitHub Issues](https://github.com/dephalabs/celerfi-frontend-monorepo/issues)
+<!-- - **Email**: dev-support@celerfi.network -->
 
 ---
 
