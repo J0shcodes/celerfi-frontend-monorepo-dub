@@ -6,6 +6,7 @@ import { defineConfig } from "vitest/config"
 export default defineConfig({
   plugins: [react()],
   test: {
+    root: path.resolve(__dirname),
     globals: true,
     environment: "jsdom",
     setupFiles: ["./vitest.setup.ts"],
@@ -37,13 +38,21 @@ export default defineConfig({
 
     // Include all test files from workspace
     include: [
-      "apps/**/*.{test,spec}.{js,ts,jsx,tsx}",
-      "packages/**/*.{test,spec}.{js,ts,jsx,tsx}",
-      "libs/**/*.{test,spec}.{js,ts,jsx,tsx}",
+      "apps/*/{src,__tests__}/**/*.{test,spec}.{js,ts,jsx,tsx}",
+      "packages/*/{src,__tests__}/**/*.{test,spec}.{js,ts,jsx,tsx}",
+      "libs/*/{src,__tests__}/**/*.{test,spec}.{js,ts,jsx,tsx}",
     ],
 
     // Exclude certain directories
-    exclude: ["node_modules/", "dist/", ".next/", "coverage/", "e2e/"],
+    exclude: [
+      "node_modules",
+      "dist",
+      ".next",
+      "coverage",
+      "e2e",
+      "**/node_modules/**",
+      "**/.next/**",
+    ],
   },
 
   resolve: {

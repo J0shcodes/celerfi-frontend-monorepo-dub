@@ -1,0 +1,118 @@
+name: Deploy Monorepo Apps
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "apps/**"
+
+jobs:
+  # --- CI Checks ---
+  ci-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run lint-staged (simulate pre-commit)
+        run: pnpm lint-staged --diff="origin/main...HEAD"
+
+      - name: Run commitlint (simulate commit-msg)
+        run: |
+          for commit in $(git log --format='%H' origin/main..HEAD); do
+            echo "Checking commit $commit"
+            pnpm commitlint --from=$commit~1 --to=$commit
+          done
+
+  # --- Deploy Portal ---
+  deploy-portal:
+    needs: ci-checks
+    if: contains(join(github.event.commits.*.modified, ','), 'apps/celerfi-portal/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter celerfi-portal build
+      - uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.VULTR_HOST }}
+          username: ${{ secrets.VULTR_USER }}
+          key: ${{ secrets.VULTR_SSH_KEY }}
+          source: "apps/celerfi-portal"
+          target: "/var/www/portal.celerfi.network"
+      - uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.VULTR_HOST }}
+          username: ${{ secrets.VULTR_USER }}
+          key: ${{ secrets.VULTR_SSH_KEY }}
+          script: |
+            cd /var/www/portal.celerfi.network/celerfi-portal
+            pnpm install --prod
+            pm2 delete celerfi-portal || true
+            pm2 start "pnpm start" --name celerfi-portal
+            pm2 save
+
+  # --- Deploy Shield ---
+  deploy-shield:
+    needs: ci-checks
+    if: contains(join(github.event.commits.*.modified, ','), 'apps/celerfi-shield/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter celerfi-shield build
+      - uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.VULTR_HOST }}
+          username: ${{ secrets.VULTR_USER }}
+          key: ${{ secrets.VULTR_SSH_KEY }}
+          source: "apps/celerfi-shield"
+          target: "/var/www/shield.celerfi.network"
+      - uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.VULTR_HOST }}
+          username: ${{ secrets.VULTR_USER }}
+          key: ${{ secrets.VULTR_SSH_KEY }}
+          script: |
+            cd /var/www/shield.celerfi.network/celerfi-shield
+            pnpm install --prod
+            pm2 delete celerfi-shield || true
+            pm2 start "pnpm start" --name celerfi-shield
+            pm2 save
+
+  # --- Deploy Main ---
+  deploy-main:
+    needs: ci-checks
+    if: contains(join(github.event.commits.*.modified, ','), 'apps/main-platform/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter main-platform build
+      - uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.VULTR_HOST }}
+          username: ${{ secrets.VULTR_USER }}
+          key: ${{ secrets.VULTR_SSH_KEY }}
+          source: "apps/main-platform"
+          target: "/var/www/celerfi.network"
+      - uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.VULTR_HOST }}
+          username: ${{ secrets.VULTR_USER }}
+          key: ${{ secrets.VULTR_SSH_KEY }}
+          script: |
+            cd /var/www/celerfi.network/main-platform
+            pnpm install --prod
+            pm2 delete main-platform || true
+            pm2 start "pnpm start" --name main-platform
+            pm2 save

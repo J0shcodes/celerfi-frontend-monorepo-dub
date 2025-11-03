@@ -1,0 +1,56 @@
+[?9001h[?1004h[?25l[2J[m[H]0;C:\WINDOWS\system32\cmd.exe [?25h[?25l
+> @celerfi/ui@1.0.0 dev C:\Users\PC\Documents\dephalabs\celerfi-frontend-monorepo\packages\ui
+> tsup src/index.ts --watch[6;1H[?25h[34mCLI [mBuilding entry: src/index.ts
+[34mCLI [mUsing tsconfig: tsconfig.json[34m
+CLI [mtsup v8.5.0[34m
+CLI [mUsing tsup config: C:\Users\PC\Documents\dephalabs\celerfi-frontend-monorepo\packages\ui\tsup.config.ts[34m
+CLI [mRunning in watch mode
+[34mCLI [mTarget: es2020
+[34mCLI [mCleaning output folder
+[34mCJS [mBuild start[34m
+ESM [mBuild start
+[34mDTS [mBuild start
+[32mDTS [m⚡️ Build success in 13740ms
+[34mDTS [mBuild start
+[32mDTS [m⚡️ Build success in 13829ms
+[34mDTS [mBuild start
+[32mESM [m[1mdist\index.mjs     [32m[22m173.53 KB[m
+[32mESM [m[1mdist\index.mjs.map [32m[22m391.36 KB[m
+[32mESM [m⚡️ Build success in 45618ms[K
+[32mCJS [m[1mdist\index.js     [32m[22m178.10 KB[m
+[32mCJS [m[1mdist\index.js.map [32m[22m391.11 KB[m
+[32mCJS [m⚡️ Build success in 46902ms[K
+[34mCLI [mWatching for changes in "."
+[34mCLI [mIgnoring changes in "**/{.git,node_modules}/**" | "di
+[15;57Hist"
+[32mDTS [m⚡️ Build success in 11146ms
+[34mDTS [mBuild start
+[32mDTS [m⚡️ Build success in 5450ms
+[34mDTS [mBuild start
+[32mDTS [m⚡️ Build success in 2692ms
+[34mCLI [mChange detected: change src/components/table/Dashboar
+[15;57HrdTable.tsx
+[34mDTS [mBuild start
+[34mCLI [mCleaning output folder
+[34mCJS [mBuild start
+[34mESM [mBuild start[K
+[32mESM [m[1mdist\index.mjs     [32m[22m173.56 KB[m
+[32mESM [m[1mdist\index.mjs.map [32m[22m391.39 KB[m
+[32mESM [m⚡️ Build success in 3677ms[K
+[32mCJS [m[1mdist\index.js     [32m[22m178.12 KB[K[m
+[32mCJS [m[1mdist\index.js.map [32m[22m391.14 KB[K[m
+[32mCJS [m⚡️ Build success in 3689ms[K
+[32mDTS [m⚡️ Build success in 5696ms
+[34mCLI [mChange detected: change src/components/table/Dashboar
+[15;57HrdTable.tsx
+[34mDTS [mBuild start
+[34mCLI [mCleaning output folder
+[34mCJS [mBuild start
+[34mESM [mBuild start[K
+[32mCJS [m[1mdist\index.js     [32m[22m178.10 KB[m
+[32mCJS [m[1mdist\index.js.map [32m[22m391.11 KB[m
+[32mCJS [m⚡️ Build success in 3794ms[K
+[32mESM [m[1mdist\index.mjs     [32m[22m173.53 KB[m
+[32mESM [m[1mdist\index.mjs.map [32m[22m391.36 KB[m
+[32mESM [m⚡️ Build success in 3863ms[K
+[32mDTS [m⚡️ Build success in 5451ms

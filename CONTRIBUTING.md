@@ -627,3 +627,401 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 - [ ] Proper memoization where needed
 - [ ] Bundle size impact considered
 - [ ] Images optimized
+
+# 🧭 Contributing Guide — API Client Usage
+
+This guide explains **how to make HTTP requests correctly** in this project using the provided API client utilities.
+
+The project has two preconfigured request clients:
+
+- **`clientApiClient`** — for use on the **browser/client side**
+- **`serverApiClient`** — for use inside **Next.js Server Components, API Routes, or server actions**
+
+These clients ensure consistent request handling across the app, including:
+
+- Automatic JSON serialization
+- Query parameter support
+- Error normalization
+- Support for `proxy` mode (via Next.js API routes)
+- Future compatibility with authenticated requests using **HTTP-only cookies**
+
+---
+
+## 🧩 Folder Overview
+
+| File               | Purpose                                                                               |
+| ------------------ | ------------------------------------------------------------------------------------- |
+| `client/client.ts` | Used for all **frontend (browser)** requests                                          |
+| `server/server.ts` | Used for all **server-side** requests (Server Components, API routes, server actions) |
+| `types.ts`         | Defines shared interfaces for request configuration                                   |
+| `config.ts`        | Determines the base API URL (environment-based)                                       |
+| `index.ts`         | Exports the clients and configuration for easy imports                                |
+
+---
+
+## ⚙️ Base API Configuration
+
+The base API URL is automatically resolved from environment variables:
+
+```ts
+export const API_BASE_URL =
+  process.env.API_BASE_URL ?? process.env.NEXT_PUBLIC_API_BASE_URL ?? ""
+```
+
+✅ **Rule of thumb:**
+
+- `API_BASE_URL` → used in backend/server contexts
+- `NEXT_PUBLIC_API_BASE_URL` → used in frontend contexts
+
+Both clients will use whichever is available.
+
+---
+
+## 🧠 Choosing Between Clients
+
+| Scenario                           | Client            | Example                                    |
+| ---------------------------------- | ----------------- | ------------------------------------------ |
+| React Client Component (Browser)   | `clientApiClient` | Login form, dashboard UI                   |
+| Server Component or server action  | `serverApiClient` | Prefetching user data, SSR                 |
+| API Route (`app/api/.../route.ts`) | `serverApiClient` | Proxying external APIs securely            |
+| Static or build-time call          | `serverApiClient` | Fetching config or constants at build time |
+
+---
+
+## 🧱 1. Using `clientApiClient` (Browser Side)
+
+Use this inside **React Client Components** — e.g., when a user interacts with the UI.
+
+```tsx
+"use client"
+
+import { clientApiClient } from "@celerfi/api-client"
+
+async function handleLogin(email: string) {
+  try {
+    const data = await clientApiClient.post(
+      "/auth/magic-link",
+      false,
+      undefined,
+      { email }
+    )
+    console.log("Magic link sent:", data)
+  } catch (error) {
+    console.error("Login failed:", error)
+  }
+}
+```
+
+### 🔹 With Query Params
+
+```ts
+await clientApiClient.get("/users", false, {
+  params: { page: "2", limit: "10" },
+})
+// => GET https://api.example.com/users?page=2&limit=10
+```
+
+### 🔹 With Custom Headers
+
+```ts
+await clientApiClient.get("/profile", false, {
+  headers: { Authorization: `Bearer ${token}` },
+})
+```
+
+### 🔹 Using Proxy Mode
+
+```ts
+await clientApiClient.get("/user", true)
+// => Calls /api/user on your Next.js app (proxying to backend)
+```
+
+Use this when you need to **use HTTP-only cookies** (auth tokens managed by the backend)  
+because browser JavaScript cannot access cookies directly.
+
+> ⚠️ In proxy mode (`proxy = true`), your Next.js **API routes** handle the communication to the backend.  
+> This keeps tokens/cookies secure and hides credentials from the client.
+
+---
+
+## 🧱 2. Using `serverApiClient` (Server Side)
+
+Use this inside:
+
+- Next.js **Server Components**
+- **Server Actions**
+- **API Routes** (e.g. `/app/api/.../route.ts`)
+
+This variant disables caching (`cache: "no-store"`) and adds `keepalive: true` for stability in long-lived server requests.
+
+### Example – Server Component
+
+```tsx
+// app/dashboard/page.tsx
+import { serverApiClient } from "@celerfi/api-client"
+
+export default async function DashboardPage() {
+  const user = await serverApiClient.get("/user/profile")
+
+  return (
+    <div>
+      <h1>Welcome back, {user.name}</h1>
+    </div>
+  )
+}
+```
+
+### Example – API Route Proxying
+
+```ts
+// app/api/user/route.ts
+import { NextResponse } from "next/server"
+import { serverApiClient } from "@celerfi/api-client"
+
+export async function GET(req: Request) {
+  try {
+    // Forward cookies automatically
+    const data = await serverApiClient.get("/user/profile", false, {
+      headers: {
+        Cookie: req.headers.get("cookie") ?? "",
+      },
+      credentials: "include",
+    })
+    return NextResponse.json(data)
+  } catch (error: any) {
+    return NextResponse.json({ error: error.message }, { status: 500 })
+  }
+}
+```
+
+This allows you to **securely fetch** data from the backend while preserving HTTP-only session cookies.
+
+---
+
+## 🍪 3. Handling HTTP-only Cookies
+
+Since HTTP-only cookies cannot be accessed via JavaScript on the client, the general pattern is:
+
+| Context                            | Strategy                                                                               |
+| ---------------------------------- | -------------------------------------------------------------------------------------- |
+| **Browser**                        | Use `proxy: true` → Call `/api/...` route that communicates with backend using cookies |
+| **Server Components / API Routes** | Use `serverApiClient` and pass cookies from `next/headers`                             |
+
+### Example (Server Side Cookie Forwarding)
+
+```ts
+import { cookies } from "next/headers"
+import { serverApiClient } from "@celerfi/api-client"
+
+export async function getUserProfile() {
+  const cookieHeader = cookies().toString()
+  return serverApiClient.get("/user/profile", false, {
+    headers: { Cookie: cookieHeader },
+    credentials: "include",
+  })
+}
+```
+
+---
+
+## ⚙️ 4. The `options` Argument
+
+The `options` parameter allows fine-grained control over `fetch`.  
+You can pass any `fetch` options, plus custom query params.
+
+| Option        | Type                     | Purpose                   |
+| ------------- | ------------------------ | ------------------------- | ------------------------------ |
+| `headers`     | `Record<string, string>` | Custom request headers    |
+| `params`      | `Record<string, string>` | Query string parameters   |
+| `credentials` | `"include"               | "omit"`                   | Include cookies (for SSR/auth) |
+| `cache`       | `"no-store"              | "force-cache"`            | Override Next.js caching       |
+| `signal`      | `AbortSignal`            | Cancel in-flight requests |
+
+**Example:**
+
+```ts
+await serverApiClient.put(
+  "/settings",
+  false,
+  {
+    headers: { "X-App-Env": "production" },
+    params: { mode: "dark" },
+    credentials: "include",
+  },
+  { theme: "dark" }
+)
+```
+
+---
+
+## ⚡ 5. Error Handling
+
+If the response is not OK (`!res.ok`), the client throws a standardized error with the response text.
+
+```ts
+try {
+  await clientApiClient.get("/invalid-endpoint")
+} catch (error) {
+  console.error("API Error:", error.message)
+}
+```
+
+You can wrap this in a global error handler if needed.
+
+---
+
+## 🧩 6. Common Patterns & Best Practices
+
+✅ **Client-side (browser)**
+
+- Prefer `proxy: true` when requests require cookies/session-based auth
+- Use `clientApiClient` for all user-triggered actions
+- Don’t include sensitive headers (like tokens) directly in browser requests
+
+✅ **Server-side (Next.js server actions, components, routes)**
+
+- Always use `serverApiClient`
+- Always include `{ cache: "no-store" }` for dynamic data
+- Forward cookies via `headers: { Cookie: ... }` if backend auth uses cookies
+
+✅ **Proxying through `/api`**
+
+- Simplifies CORS
+- Keeps credentials secure
+- Enables unified error handling and rate-limiting
+
+---
+
+## 🔒 Example Folder Layout
+
+```
+packages/
+  api-client/
+    client/
+      client.ts
+    server/
+      server.ts
+    config.ts
+    types.ts
+    index.ts
+app/
+  api/
+    user/
+      route.ts     <-- Proxy route (uses serverApiClient)
+components/
+  AuthForm.tsx     <-- Calls clientApiClient with proxy: true
+```
+
+---
+
+## 🧪 Example End-to-End Flow
+
+**User clicks “Sign In” → `clientApiClient.post("/auth/magic-link", true)`**
+
+1. Client calls `/api/auth/magic-link`
+2. `/api/auth/magic-link` proxies request via `serverApiClient.post("/auth/magic-link")`
+3. Backend sets HTTP-only cookie
+4. Future calls reuse the cookie session via proxy mode
+
+---
+
+## 🧾 Summary Table
+
+| Context           | Client            | Proxy?               | Cookie Strategy                 |
+| ----------------- | ----------------- | -------------------- | ------------------------------- |
+| Browser           | `clientApiClient` | ✅ Use `proxy: true` | Secure via `/api` routes        |
+| Server Components | `serverApiClient` | ❌                   | Forward cookies manually        |
+| API Routes        | `serverApiClient` | ❌                   | Use `req.headers.get("cookie")` |
+| Static Pages      | `serverApiClient` | ❌                   | No cookies required             |
+
+---
+
+## 💬 Questions / Notes for Contributors
+
+- Always prefer **HTTP-only cookies** for session authentication.
+- Avoid reading cookies or tokens directly in the browser.
+- Use the `proxy` flag wisely — it’s your bridge for secure cookie-based requests.
+- Feel free to extend the `ApiClient` interface if you need features like file uploads or streaming responses.
+
+---
+
+## 🧑‍💻 Quick Reference — API Client Cookbook
+
+Here’s a compact guide with the most common usage patterns for developers who prefer quick examples.
+
+### 🔸 Basic GET Request
+
+```ts
+await clientApiClient.get("/users")
+```
+
+### 🔸 GET with Query Params
+
+```ts
+await clientApiClient.get("/users", false, {
+  params: { page: "1", limit: "10" },
+})
+```
+
+### 🔸 POST Request
+
+```ts
+await clientApiClient.post("/auth/magic-link", false, undefined, {
+  email: "john@example.com",
+})
+```
+
+### 🔸 PUT Request (Update Resource)
+
+```ts
+await clientApiClient.put("/user/settings", false, undefined, { theme: "dark" })
+```
+
+### 🔸 DELETE Request
+
+```ts
+await clientApiClient.delete("/notifications/123", false)
+```
+
+### 🔸 Proxy Mode (for Secure Cookie Auth)
+
+```ts
+await clientApiClient.get("/user", true)
+// Calls /api/user → backend securely with cookies
+```
+
+### 🔸 Server-side Request with Cookies
+
+```ts
+import { cookies } from "next/headers"
+import { serverApiClient } from "@celerfi/api-client"
+
+const data = await serverApiClient.get("/user/profile", false, {
+  headers: { Cookie: cookies().toString() },
+  credentials: "include",
+})
+```
+
+### 🔸 With Custom Headers
+
+```ts
+await clientApiClient.get("/user/profile", false, {
+  headers: { Authorization: `Bearer ${token}` },
+})
+```
+
+### 🔸 With AbortController (Timeout / Cancel)
+
+```ts
+const controller = new AbortController()
+setTimeout(() => controller.abort(), 5000)
+
+await clientApiClient.get("/slow-endpoint", false, {
+  signal: controller.signal,
+})
+```
+
+---
+
+✅ **Tip:** Use the `proxy` flag for any browser-side calls that depend on authentication cookies.  
+Your `/api/...` routes will safely forward them to the backend using `serverApiClient`.

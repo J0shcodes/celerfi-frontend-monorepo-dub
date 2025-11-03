@@ -6,5 +6,14 @@ if [ $? -ne 0 ]; then
   echo "❌ Type checks failed. Push aborted."
   exit 1
 fi
+echo "✅ Type checks passed!"
 
+echo "🧪 Running full test suite..."
+
+pnpm turbo run test --concurrency=1
+
+if [ $? -ne 0 ]; then
+  echo "❌ Tests failed. Push aborted."
+  exit 1
+fi
 echo "✅ Type checks passed! Proceeding with push."

@@ -1,0 +1,3 @@
+[?9001h[?1004h[?25l[2J[m[H]0;C:\WINDOWS\system32\cmd.exe [?25h[?25l
+> main@0.1.0 dev C:\Users\PC\Documents\dephalabs\celerfi-frontend-monorepo\apps\main
+> next dev --turbopack -p 3000[6;1H[?25h[dotenv@17.2.3] injecting env (2) from ..\..\.env [2m-- tip: 👥 sync secrets across teammates & machines: https://dotenvx.com/ops

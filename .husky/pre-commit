@@ -1,7 +1,15 @@
-pnpm lint-staged
+export NODE_OPTIONS="--max_old_space_size=4096" 
 
-# Exit with error code if lint-staged failed
-if [ $? -ne 0 ]; then
+echo "🏗️ Building internal packages before pre-commit checks..." 
+pnpm -r --filter "@celerfi/*" run build 
+
+echo "✅ Running lint-staged..." 
+
+echo "🧹 Running lint-staged..."
+pnpm lint-staged --concurrent false
+status=$?
+
+if [ $status -ne 0 ]; then
   echo "❌ Pre-commit checks failed. Please fix the issues and try again."
   exit 1
 fi

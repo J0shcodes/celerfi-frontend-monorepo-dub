@@ -1,146 +1,91 @@
-// // lint-staged.config.mjs - Advanced configuration
-// export default {
-//   // JavaScript/TypeScript files
-//   "*.{js,jsx,ts,tsx,mjs}": [
-//     // 1. ESLint with auto-fix
-//     "eslint --fix --max-warnings 0",
+export default filenames => {
+  const apps = new Set();
+  const packages = new Set();
+  const tasks = [];
 
-//     // 2. Prettier formatting
-//     "prettier --write",
+  // 🧠 Categorize changed files
+  for (const file of filenames) {
+    if (file.startsWith("apps/")) {
+      const [, appName] = file.split("/");
+      apps.add(appName);
+    } else if (file.startsWith("packages/")) {
+      const [, pkgName] = file.split("/");
+      packages.add(pkgName);
+    }
+  }
 
-//     // 3. Add files back to staging (in case ESLint/Prettier changed them)
-//     "git add",
-//   ],
+  // -----------------------------
+  // 1️⃣ Apps (Next.js workspaces)
+  // -----------------------------
+  for (const app of apps) {
+    const files = filenames.filter(f => f.startsWith(`apps/${app}/`));
+    const filesArg = files.join(" ");
+    tasks.push(
+      `echo "🧩 Linting app: ${app}"`,
+      `pnpm --filter ${app} exec eslint --fix --max-warnings 0 --no-warn-ignored ${filesArg}`,
+      `pnpm --filter ${app} exec prettier --write ${filesArg}`
+    );
+  }
 
-//   // TypeScript files - additional type checking
-//   "*.{ts,tsx}": [
-//     // Run type checking only on TypeScript files
-//     () => "pnpm type-check",
-//   ],
+  // -----------------------------
+  // 2️⃣ Packages (shared React libs)
+  // -----------------------------
+  for (const pkg of packages) {
+    const files = filenames.filter(f => f.startsWith(`packages/${pkg}/`));
+    const filesArg = files.join(" ");
+    tasks.push(
+      `echo "📦 Linting package: ${pkg}"`,
+      `pnpm --filter ${pkg} exec eslint --fix --no-inline-config ${filesArg}`,
+      `pnpm --filter ${pkg} exec prettier --write ${filesArg}`
+    );
+  }
 
-//   // Test files - run related tests
-//   "*.{test,spec}.{js,jsx,ts,tsx}": [
-//     // Run tests for changed test files
-//     "vitest run --passWithNoTests",
-//   ],
+  // -----------------------------
+  // 3️⃣ Tests
+  // -----------------------------
+  // const sources = filenames.filter(
+  //   f =>
+  //     f.match(/\.(js|jsx|ts|tsx)$/) &&
+  //     !f.match(/\.(test|spec)\.(js|jsx|ts|tsx)$/)
+  // );
+  // if (sources.length > 0) {
+  //   tasks.push(`pnpm exec vitest related --passWithNoTests ${sources.join(" ")}`);
+  // }
 
-//   // Component files - run tests for related components
-//   "apps/**/src/components/**/*.{ts,tsx}": [
-//     // Run tests for changed components
-//     "vitest run --passWithNoTests",
-//   ],
+  // const testFiles = filenames.filter(f =>
+  //   f.match(/\.(test|spec)\.(js|jsx|ts|tsx)$/)
+  // );
+  // if (testFiles.length > 0) {
+  //   tasks.push(`pnpm exec vitest run --passWithNoTests ${testFiles.join(" ")}`);
+  // }
 
-//   // Package.json files - format and sort
-//   "**/package.json": ["prettier --write", "git add"],
+  // -----------------------------
+  // 4️⃣ Format JSON / Markdown / YAML
+  // -----------------------------
+  const miscFiles = filenames.filter(f =>
+    f.match(/\.(json|yml|yaml|md)$/)
+  );
+  const safe = miscFiles.filter(
+    f => !/pnpm-lock\.yaml|package-lock\.json/.test(f)
+  );
+  if (safe.length > 0) {
+    tasks.push(`pnpm exec prettier --write ${safe.join(" ")}`);
+  }
 
-//   // Configuration files
-//   "*.{json,yml,yaml}": ["prettier --write", "git add"],
+  // -----------------------------
+  // 5️⃣ Validate Tailwind / Env / Schema
+  // -----------------------------
+  filenames.forEach(f => {
+    if (f.match(/^tailwind\.config\.(js|ts|mjs)$/)) {
+      tasks.push(`pnpm build:css`);
+    } 
+    // else if (f.match(/\.env/)) {
+    //   tasks.push(`node scripts/validate-env.js ${f}`);
+    // } 
+    else if (f.endsWith(".schema.json")) {
+      tasks.push(`pnpm exec ajv compile -s ${f}`);
+    }
+  });
 
-//   // Markdown files
-//   "*.md": ["prettier --write", "git add"],
-
-//   // Tailwind config changes - rebuild CSS
-//   "tailwind.config.{js,ts,mjs}": [
-//     () => "pnpm build:css", // If you have a CSS build step
-//   ],
-
-//   // Environment files - validate format
-//   ".env*": [
-//     filenames => {
-//       // Custom validation for env files
-//       const envValidator = filenames.map(
-//         filename =>
-//           `node -e "
-//           const fs = require('fs');
-//           const content = fs.readFileSync('${filename}', 'utf8');
-//           const lines = content.split('\\n').filter(line => line.trim());
-//           const invalid = lines.filter(line =>
-//             line && !line.startsWith('#') && !line.includes('=')
-//           );
-//           if (invalid.length) {
-//             console.error('Invalid env file format in ${filename}:', invalid);
-//             process.exit(1);
-//           }
-//         "`
-//       )
-//       return envValidator
-//     },
-//   ],
-
-//   // Schema files - validate JSON schema
-//   "**/*.schema.json": [
-//     filenames => filenames.map(filename => `ajv compile -s ${filename}`),
-//   ],
-// }
-
-// export default {
-//   "*.{js,jsx,ts,tsx,mjs}": [
-//     "eslint --fix --max-warnings 0",
-//     "prettier --write"
-//   ],
-
-//   "*.{test,spec}.{js,jsx,ts,tsx}": ["vitest run --passWithNoTests"],
-
-//   "**/package.json": ["prettier --write"],
-//   "*.{json,yml,yaml,md}": ["prettier --write"],
-
-//   "tailwind.config.{js,ts,mjs}": ["pnpm build:css"],
-
-//   ".env*": filenames =>
-//     filenames.map(filename => `node scripts/validate-env.js ${filename}`),
-
-//   "**/*.schema.json": filenames =>
-//     filenames.map(filename => `ajv compile -s ${filename}`),
-// }
-
-// export default {
-//   "*.{js,jsx,ts,tsx,mjs}": [
-//     "eslint --fix --max-warnings 0",
-//     "prettier --write"
-//   ],
-
-//   "*.{test,spec}.{js,jsx,ts,tsx}": ["vitest run --passWithNoTests"],
-
-//   "**/package.json": ["prettier --write"],
-
-//   // Skip lockfiles to avoid SIGKILL
-//   "*.{json,yml,yaml,md}": filenames =>
-//     filenames.filter(f => !/pnpm-lock\.yaml|package-lock\.json/.test(f))
-//              .map(f => `prettier --write ${f}`),
-
-//   "tailwind.config.{js,ts,mjs}": ["pnpm build:css"],
-
-//   ".env*": filenames =>
-//     filenames.map(filename => `node scripts/validate-env.js ${filename}`),
-
-//   "**/*.schema.json": filenames =>
-//     filenames.map(filename => `ajv compile -s ${filename}`),
-// }
-
-export default {
-  "*.{js,jsx,ts,tsx,mjs}": [
-    "eslint --fix --max-warnings 0",
-    "prettier --write",
-  ],
-
-  "*.{test,spec}.{js,jsx,ts,tsx}": ["vitest run --passWithNoTests"],
-
-  "**/package.json": ["prettier --write"],
-
-  // Format JSON/YAML/Markdown but skip lockfiles
-  "*.{json,yml,yaml,md}": filenames =>
-    filenames
-      .filter(f => !/pnpm-lock\.yaml|package-lock\.json/.test(f))
-      .map(f => `prettier --write ${f}`),
-
-  // Ensure Tailwind builds update when config changes
-  "tailwind.config.{js,ts,mjs}": ["pnpm build:css"],
-
-  // Validate env files
-  ".env*": filenames =>
-    filenames.map(filename => `node scripts/validate-env.js ${filename}`),
-
-  // Validate JSON schemas
-  "**/*.schema.json": filenames =>
-    filenames.map(filename => `ajv compile -s ${filename}`),
-}
+  return tasks;
+};

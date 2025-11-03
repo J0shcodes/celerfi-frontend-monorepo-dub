@@ -316,6 +316,58 @@ export function BridgeTransaction() {
 
 ## 🧪 Testing
 
+### 🎯 Key Testing Priorities
+
+1. Foundation Components (70% of effort)
+
+   UI Component Library - Test all shared components thoroughly since they're used across services
+   Authentication System - Critical for security and cross-service functionality
+   API Clients - Test all service integrations and error handling
+   Utility Functions - High value, easy to test pure functions
+
+2. Cross-Service Integration (20% of effort)
+
+   Authentication flows between services
+   Navigation with context between subdomains
+   State management across service boundaries
+   Real-time data synchronization
+
+3. End-to-End Workflows (10% of effort)
+
+   Complete user journeys spanning multiple services
+   Critical business flows (bridge transactions, security monitoring)
+   Performance and accessibility testing
+
+### 🔧 What to Test By Component Type
+
+#### Components (packages/ui/)
+
+- Rendering with different props
+- User interactions (clicks, form inputs)
+- Accessibility (keyboard navigation, screen readers)
+- Edge cases (loading states, errors, empty data)
+
+#### Hooks (packages/auth/, API clients)
+
+- Success and error scenarios
+- Loading states and race conditions
+- Cleanup and memory management
+- Real-time updates and WebSocket connections
+
+#### Utilities (packages/utils/)
+
+- Pure function behavior with various inputs
+- Edge cases and error handling
+- Type guards and validation functions
+- Performance with large datasets
+
+#### Pages & User Flows
+
+- Authentication redirects between services
+- Data loading and error states
+- Form submissions and validations
+- Cross-service navigation with context
+
 ### Unit Testing
 
 ```bash

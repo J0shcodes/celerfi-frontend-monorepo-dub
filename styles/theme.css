@@ -1,4 +1,7 @@
 /* import */
+@import "tailwindcss";
+
+@source "../packages/ui/src";
 
 @theme {
     --color-brand-purple: #8A2BE2;

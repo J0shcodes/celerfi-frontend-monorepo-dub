@@ -1,23 +1,21 @@
 import { defineConfig, mergeConfig } from "vitest/config"
-
 import rootConfig from "../../vitest.config.js"
 
 export default mergeConfig(
   rootConfig,
   defineConfig({
     test: {
-      // UI package specific settings
       environment: "jsdom",
       setupFiles: ["./src/test-setup.ts"],
-
-      // Only run tests in this package
       include: ["src/**/*.{test,spec}.{ts,tsx}"],
-
-      // Package-specific coverage thresholds
+      deps: {
+        // Important: prevents “Failed to resolve entry” for local packages
+        inline: [/@celerfi\/ui/],
+      },
       coverage: {
         thresholds: {
           global: {
-            branches: 90, // Higher threshold for UI components
+            branches: 90,
             functions: 90,
             lines: 90,
             statements: 90,

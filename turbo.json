@@ -1,48 +1,17 @@
 {
-  "$schema": "https://turborepo.build/schema.json",
-  "ui": "tui",
+  "$schema": "https://turborepo.org/schema.json",
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": [".next/**", "!.next/cache/**", "dist/**"]
-    },
-    "dev": {
-      "cache": false,
-      "persistent": true,
-      "inputs": ["$TURBO_DEFAULT$", ".env*"]
-    },
-    "format": {
-      "cache": false,
-      "inputs": ["src/**/*.{js,jsx,ts,tsx,json,md}"]
-    },
-    "format:check": {
-      "cache": false,
-      "inputs": ["src/**/*.{js,jsx,ts,tsx,json,md}"]
-    },
-    "lint": {
-      "dependsOn": ["^build"],
-      "inputs": ["$TURBO_DEFAULT$", ".eslintrc.js", ".eslintrc.json", "eslint.config.js"]
+      "outputs": ["dist/**", ".next/**"]
     },
     "test": {
-      "dependsOn": ["^build"],
-      "inputs": ["$TURBO_DEFAULT$", "vitest.config.ts", "vitest.config.js"],
-      "outputs": ["coverage/**"]
+      "dependsOn": ["build"]
     },
-    "test:e2e": {
-      "dependsOn": ["^build"],
+    "lint": {},
+    "dev": {
       "cache": false,
-      "inputs": ["$TURBO_DEFAULT$", "playwright.config.ts"]
-    },
-    "type-check": {
-      "dependsOn": ["^build"],
-      "inputs": ["$TURBO_DEFAULT$", "tsconfig.json"],
-      "outputs": []
-    },
-    "clean": {
-      "cache": false,
-      "inputs": [],
-      "outputs": []
+      "persistent": true
     }
-  },
-  "globalDependencies": ["**/.env*"]
+  }
 }

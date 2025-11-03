@@ -19,6 +19,7 @@ export default {
         "chore", // Maintenance tasks
         "revert", // Revert previous commit
         "wip", // Work in progress (use sparingly)
+        "ui", // UI implementation, changes, or improvements
       ],
     ],
 
@@ -54,7 +55,7 @@ export default {
         // Packages
         "ui",
         "auth",
-        // 'api-client',
+        'api-client',
         // 'types',
         // 'utils',
         // 'config',

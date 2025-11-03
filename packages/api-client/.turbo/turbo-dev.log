@@ -1,0 +1,533 @@
+[?9001h[?1004h[?25l[2J[m[H]0;C:\WINDOWS\system32\cmd.exe [?25h[?25l
+> @celerfi/api-client@1.0.0 dev C:\Users\PC\Documents\dephalabs\celerfi-frontend-monorepo\packages\api-client
+> tsup --watch[6;1H[?25h[dotenv@17.2.3] injecting env (2) from ..\..\.env [2m-- tip: ⚙️  specify custom .env file path with { path: '/custom/path/.env' }
+[22m[34mCLI [mBuilding entry: src/index.ts
+[34mCLI [mUsing tsconfig: tsconfig.json[34m
+CLI [mtsup v8.5.0[34m
+CLI [mUsing tsup config: C:\Users\PC\Documents\dephalabs\celerfi-frontend-monorepo\packages\api-client\tsup.config.ts[34m
+CLI [mRunning in watch mode
+[34mCLI [mTarget: esnext
+[34mCLI [mCleaning output folder
+[34mESM [mBuild start
+[34mCJS [mBuild start[K
+[32mESM [m[1mdist\index.mjs     [32m[22m4.20 KB[m
+[32mESM [m[1mdist\index.mjs.map [32m[22m11.08 KB[m
+[32mESM [m⚡️ Build success in 719ms[K
+[32mCJS [m[1mdist\index.js     [32m[22m4.32 KB[K[m
+[32mCJS [m[1mdist\index.js.map [32m[22m11.09 KB[K[m
+[32mCJS [m⚡️ Build success in 719ms[K
+[34mCLI [mWatching for changes in "."
+[34mCLI [mIgnoring changes in "**/{.git,node_modules}/**" | "
+[15;55H"dist"
+[34mDTS [mBuild start
+[32mDTS [m⚡️ Build success in 3743ms
+[34mCLI [mChange detected: change src/apiClient.ts
+[34mDTS [mBuild start
+[34mCLI [mCleaning output folder
+[34mESM [mBuild start
+[34mCJS [mBuild start[K
+[32mESM [m[1mdist\index.mjs     [32m[22m4.20 KB[m
+[32mESM [m[1mdist\index.mjs.map [32m[22m11.08 KB[m
+[32mESM [m⚡️ Build success in 184ms[K
+[32mCJS [m[1mdist\index.js     [32m[22m4.31 KB[K[m
+[32mCJS [m[1mdist\index.js.map [32m[22m11.08 KB[K[m
+[32mCJS [m⚡️ Build success in 196ms[K
+src/apiClient.ts(46,3): error TS2322: Type '<T>(endpoin
+[15;55Hnt: string, options?: RequestConfig | undefined) => Prom
+[15;55Hmise<T>' is not assignable to type '<T>(endpoint: string
+[15;55Hg, proxy?: boolean | undefined, options?: RequestConfig 
+[15;55H | undefined) => Promise<T>'.
+  Types of parameters 'options' and 'proxy' are incompa
+[15;55Hatible.
+    Type 'boolean | undefined' is not assignable to typ
+[15;55Hpe 'RequestConfig | undefined'.
+      Type 'false' has no properties in common with typ
+[15;55Hpe 'RequestConfig'.
+
+[31mDTS Build failed[m
+[31mRollupError: [plugin dts] src/apiClient.ts: Failed to c[m
+[31m[15;55Hcompile. Check the logs above.[m
+[31m    at getRollupError (C:\Users\PC\Documents\dephalabs\[m
+[31m[15;55H\celerfi-frontend-monorepo\node_modules\.pnpm\rollup@4.5[m
+[31m[15;55H52.4\node_modules\rollup\dist\shared\parseAst.js:285:41)[16;1H[m
+[31m    at Object.error (C:\Users\PC\Documents\dephalabs\ce[m
+[31m[15;55Helerfi-frontend-monorepo\node_modules\.pnpm\rollup@4.52.[m
+[31m[15;55H.4\node_modules\rollup\dist\shared\parseAst.js:281:42)  [m
+[31m    at Object.error (C:\Users\PC\Documents\dephalabs\ce[m
+[31m[15;55Helerfi-frontend-monorepo\node_modules\.pnpm\rollup@4.52.[m
+[31m[15;55H.4\node_modules\rollup\dist\shared\rollup.js:913:32)    [m
+[31m    at Object.error (C:\Users\PC\Documents\dephalabs\ce[m
+[31m[15;55Helerfi-frontend-monorepo\node_modules\.pnpm\rollup@4.52.[m
+[31m[15;55H.4\node_modules\rollup\dist\shared\rollup.js:22391:42)  [m
+[31m    at generateDtsFromTs (C:\Users\PC\Documents\dephala[m
+[31m[15;55Habs\celerfi-frontend-monorepo\node_modules\.pnpm\tsup@8.[m
+[31m[15;55H.5.0_jiti@2.6.1_postc_9f3f49ae15f00622d888b86a2cf752dd\n[m
+[31m[15;55Hnode_modules\tsup\dist\rollup.js:6376:22)[m
+[31m    at C:\Users\PC\Documents\dephalabs\celerfi-frontend[m
+[31m[15;55Hd-monorepo\node_modules\.pnpm\tsup@8.5.0_jiti@2.6.1_post[m
+[31m[15;55Htc_9f3f49ae15f00622d888b86a2cf752dd\node_modules\tsup\di[m
+[31m[15;55Hist\rollup.js:6383:59[m
+[31m    at _nullishCoalesce (C:\Users\PC\Documents\dephalab[m
+[31m[15;55Hbs\celerfi-frontend-monorepo\node_modules\.pnpm\tsup@8.5[m
+[31m[15;55H5.0_jiti@2.6.1_postc_9f3f49ae15f00622d888b86a2cf752dd\no[m
+[31m[15;55Hode_modules\tsup\dist\rollup.js:1:472)[m
+[31m    at Object.transform (C:\Users\PC\Documents\dephalab[m
+[31m[15;55Hbs\celerfi-frontend-monorepo\node_modules\.pnpm\tsup@8.5[m
+[31m[15;55H5.0_jiti@2.6.1_postc_9f3f49ae15f00622d888b86a2cf752dd\no[m
+[31m[15;55Hode_modules\tsup\dist\rollup.js:6383:18)[m
+[31m    at C:\Users\PC\Documents\dephalabs\celerfi-frontend[m
+[31m[15;55Hd-monorepo\node_modules\.pnpm\rollup@4.52.4\node_modules[m
+[31m[15;55Hs\rollup\dist\shared\rollup.js:3392:40[m
+[34mCLI [mChange detected: change src/types.ts
+[34mDTS [mBuild start
+[34mCLI [mCleaning output folder
+[34mESM [mBuild start
+[34mCJS [mBuild start[K
+[32mESM [m[1mdist\index.mjs     [32m[22m4.20 KB[m
+[32mESM [m[1mdist\index.mjs.map [32m[22m11.08 KB[m
+[32mESM [m⚡️ Build success in 155ms[K
+[32mCJS [m[1mdist\index.js     [32m[22m4.31 KB[K[m
+[32mCJS [m[1mdist\index.js.map [32m[22m11.08 KB[K[m
+[32mCJS [m⚡️ Build success in 161ms[K
+[34mCLI [mChange detected: change src/types.ts
+[34mCLI [mCleaning output folder
+[34mESM [mBuild start
+[34mCJS [mBuild start[K
+[32mCJS [m[1mdist\index.js     [32m[22m4.31 KB[m
+[32mCJS [m[1mdist\index.js.map [32m[22m11.08 KB[m
+[32mCJS [m⚡️ Build success in 106ms[K
+[32mESM [m[1mdist\index.mjs     [32m[22m4.20 KB[K[m
+[32mESM [m[1mdist\index.mjs.map [32m[22m11.08 KB[K[m
+[32mESM [m⚡️ Build success in 111ms[K
+src/apiClient.ts(46,3): error TS2322: Type '<T>(endpoin
+[15;55Hnt: string, options?: RequestConfig | undefined) => Prom
+[15;55Hmise<T>' is not assignable to type '<T>(endpoint: string
+[15;55Hg, proxy?: boolean | undefined, options?: RequestConfig 
+[15;55H | undefined) => Promise<T>'.
+  Types of parameters 'options' and 'proxy' are incompa
+[15;55Hatible.
+    Type 'boolean | undefined' is not assignable to typ
+[15;55Hpe 'RequestConfig | undefined'.
+      Type 'false' has no properties in common with typ
+[15;55Hpe 'RequestConfig'.
+src/apiClient.ts(52,3): error TS2322: Type '<T>(endpoin
+[15;55Hnt: string, proxy?: boolean | undefined, options?: Reque
+[15;55HestConfig | undefined, body?: any) => Promise<T>' is not
+[15;55Ht assignable to type '<T>(endpoint: string, options?: Re
+[15;55HequestConfig | undefined, body?: any) => Promise<T>'.   
+  Types of parameters 'proxy' and 'options' are incompa
+[15;55Hatible.
+    Type 'RequestConfig | undefined' is not assignable 
+[15;55H to type 'boolean | undefined'.
+      Type 'RequestConfig' is not assignable to type 'b
+[15;55Hboolean | undefined'.
+
+[31mDTS Build failed[m
+[31mRollupError: [plugin dts] src/apiClient.ts: Failed to c[m
+[31m[15;55Hcompile. Check the logs above.[m
+[31m    at getRollupError (C:\Users\PC\Documents\dephalabs\[m
+[31m[15;55H\celerfi-frontend-monorepo\node_modules\.pnpm\rollup@4.5[m
+[31m[15;55H52.4\node_modules\rollup\dist\shared\parseAst.js:285:41)[16;1H[m
+[31m    at Object.error (C:\Users\PC\Documents\dephalabs\ce[m
+[31m[15;55Helerfi-frontend-monorepo\node_modules\.pnpm\rollup@4.52.[m
+[31m[15;55H.4\node_modules\rollup\dist\shared\parseAst.js:281:42)  [m
+[31m    at Object.error (C:\Users\PC\Documents\dephalabs\ce[m
+[31m[15;55Helerfi-frontend-monorepo\node_modules\.pnpm\rollup@4.52.[m
+[31m[15;55H.4\node_modules\rollup\dist\shared\rollup.js:913:32)    [m
+[31m    at Object.error (C:\Users\PC\Documents\dephalabs\ce[m
+[31m[15;55Helerfi-frontend-monorepo\node_modules\.pnpm\rollup@4.52.[m
+[31m[15;55H.4\node_modules\rollup\dist\shared\rollup.js:22391:42)  [m
+[31m    at generateDtsFromTs (C:\Users\PC\Documents\dephala[m
+[31m[15;55Habs\celerfi-frontend-monorepo\node_modules\.pnpm\tsup@8.[m
+[31m[15;55H.5.0_jiti@2.6.1_postc_9f3f49ae15f00622d888b86a2cf752dd\n[m
+[31m[15;55Hnode_modules\tsup\dist\rollup.js:6376:22)[m
+[31m    at C:\Users\PC\Documents\dephalabs\celerfi-frontend[m
+[31m[15;55Hd-monorepo\node_modules\.pnpm\tsup@8.5.0_jiti@2.6.1_post[m
+[31m[15;55Htc_9f3f49ae15f00622d888b86a2cf752dd\node_modules\tsup\di[m
+[31m[15;55Hist\rollup.js:6383:59[m
+[31m    at _nullishCoalesce (C:\Users\PC\Documents\dephalab[m
+[31m[15;55Hbs\celerfi-frontend-monorepo\node_modules\.pnpm\tsup@8.5[m
+[31m[15;55H5.0_jiti@2.6.1_postc_9f3f49ae15f00622d888b86a2cf752dd\no[m
+[31m[15;55Hode_modules\tsup\dist\rollup.js:1:472)[m
+[31m    at Object.transform (C:\Users\PC\Documents\dephalab[m
+[31m[15;55Hbs\celerfi-frontend-monorepo\node_modules\.pnpm\tsup@8.5[m
+[31m[15;55H5.0_jiti@2.6.1_postc_9f3f49ae15f00622d888b86a2cf752dd\no[m
+[31m[15;55Hode_modules\tsup\dist\rollup.js:6383:18)[m
+[31m    at C:\Users\PC\Documents\dephalabs\celerfi-frontend[m
+[31m[15;55Hd-monorepo\node_modules\.pnpm\rollup@4.52.4\node_modules[m
+[31m[15;55Hs\rollup\dist\shared\rollup.js:3392:40[m
+[34mDTS [mBuild start[K
+[34mCLI [mChange detected: change src/types.ts
+[34mCLI [mCleaning output folder
+[34mESM [mBuild start
+[34mCJS [mBuild start[K
+src/apiClient.ts(46,3): error TS2322: Type '<T>(endpoin
+[15;55Hnt: string, options?: RequestConfig | undefined) => Prom
+[15;55Hmise<T>' is not assignable to type '<T>(endpoint: string
+[15;55Hg, proxy?: boolean | undefined, options?: RequestConfig 
+[15;55H | undefined) => Promise<T>'.
+  Types of parameters 'options' and 'proxy' are incompa
+[15;55Hatible.
+    Type 'boolean | undefined' is not assignable to typ
+[15;55Hpe 'RequestConfig | undefined'.
+      Type 'false' has no properties in common with typ
+[15;55Hpe 'RequestConfig'.
+src/apiClient.ts(52,3): error TS2322: Type '<T>(endpoin
+[15;55Hnt: string, proxy?: boolean | undefined, options?: Reque
+[15;55HestConfig | undefined, body?: any) => Promise<T>' is not
+[15;55Ht assignable to type '<T>(endpoint: string, options?: Re
+[15;55HequestConfig | undefined, body?: any) => Promise<T>'.   
+  Types of parameters 'proxy' and 'options' are incompa
+[15;55Hatible.
+    Type 'RequestConfig | undefined' is not assignable 
+[15;55H to type 'boolean | undefined'.
+      Type 'RequestConfig' is not assignable to type 'b
+[15;55Hboolean | undefined'.
+src/apiClient.ts(59,3): error TS2322: Type '<T>(endpoin
+[15;55Hnt: string, proxy?: boolean | undefined, options?: Reque
+[15;55HestConfig | undefined, body?: any) => Promise<T>' is not
+[15;55Ht assignable to type '<T>(endpoint: string, options?: Re
+[15;55HequestConfig | undefined, body?: any) => Promise<T>'.   
+  Types of parameters 'proxy' and 'options' are incompa
+[15;55Hatible.
+    Type 'RequestConfig | undefined' is not assignable 
+[15;55H to type 'boolean | undefined'.
+      Type 'RequestConfig' is not assignable to type 'b
+[15;55Hboolean | undefined'.
+
+[31mDTS Build failed[m
+[34mDTS [mBuild start[K
+[32mCJS [m[1mdist\index.js     [32m[22m4.31 KB[K[m
+[32mCJS [m[1mdist\index.js.map [32m[22m11.08 KB[K[m
+[32mCJS [m⚡️ Build success in 159ms[K
+[32mESM [m[1mdist\index.mjs     [32m[22m4.20 KB[K[m
+[32mESM [m[1mdist\index.mjs.map [32m[22m11.08 KB[K[m
+[32mESM [m⚡️ Build success in 160ms[K
+[31mRollupError: [plugin dts] src/apiClient.ts: Failed to c[m
+[31m[15;55Hcompile. Check the logs above.[m
+[31m    at getRollupError (C:\Users\PC\Documents\dephalabs\[m
+[31m[15;55H\celerfi-frontend-monorepo\node_modules\.pnpm\rollup@4.5[m
+[31m[15;55H52.4\node_modules\rollup\dist\shared\parseAst.js:285:41)[16;1H[m
+[31m    at Object.error (C:\Users\PC\Documents\dephalabs\ce[m
+[31m[15;55Helerfi-frontend-monorepo\node_modules\.pnpm\rollup@4.52.[m
+[31m[15;55H.4\node_modules\rollup\dist\shared\parseAst.js:281:42)  [m
+[31m    at Object.error (C:\Users\PC\Documents\dephalabs\ce[m
+[31m[15;55Helerfi-frontend-monorepo\node_modules\.pnpm\rollup@4.52.[m
+[31m[15;55H.4\node_modules\rollup\dist\shared\rollup.js:913:32)    [m
+[31m    at Object.error (C:\Users\PC\Documents\dephalabs\ce[m
+[31m[15;55Helerfi-frontend-monorepo\node_modules\.pnpm\rollup@4.52.[m
+[31m[15;55H.4\node_modules\rollup\dist\shared\rollup.js:22391:42)  [m
+[31m    at generateDtsFromTs (C:\Users\PC\Documents\dephala[m
+[31m[15;55Habs\celerfi-frontend-monorepo\node_modules\.pnpm\tsup@8.[m
+[31m[15;55H.5.0_jiti@2.6.1_postc_9f3f49ae15f00622d888b86a2cf752dd\n[m
+[31m[15;55Hnode_modules\tsup\dist\rollup.js:6376:22)[m
+[31m    at C:\Users\PC\Documents\dephalabs\celerfi-frontend[m
+[31m[15;55Hd-monorepo\node_modules\.pnpm\tsup@8.5.0_jiti@2.6.1_post[m
+[31m[15;55Htc_9f3f49ae15f00622d888b86a2cf752dd\node_modules\tsup\di[m
+[31m[15;55Hist\rollup.js:6383:59[m
+[31m    at _nullishCoalesce (C:\Users\PC\Documents\dephalab[m
+[31m[15;55Hbs\celerfi-frontend-monorepo\node_modules\.pnpm\tsup@8.5[m
+[31m[15;55H5.0_jiti@2.6.1_postc_9f3f49ae15f00622d888b86a2cf752dd\no[m
+[31m[15;55Hode_modules\tsup\dist\rollup.js:1:472)[m
+[31m    at Object.transform (C:\Users\PC\Documents\dephalab[m
+[31m[15;55Hbs\celerfi-frontend-monorepo\node_modules\.pnpm\tsup@8.5[m
+[31m[15;55H5.0_jiti@2.6.1_postc_9f3f49ae15f00622d888b86a2cf752dd\no[m
+[31m[15;55Hode_modules\tsup\dist\rollup.js:6383:18)[m
+[31m    at C:\Users\PC\Documents\dephalabs\celerfi-frontend[m
+[31m[15;55Hd-monorepo\node_modules\.pnpm\rollup@4.52.4\node_modules[m
+[31m[15;55Hs\rollup\dist\shared\rollup.js:3392:40[m
+src/apiClient.ts(46,3): error TS2322: Type '<T>(endpoin
+[15;55Hnt: string, options?: RequestConfig | undefined) => Prom
+[15;55Hmise<T>' is not assignable to type '<T>(endpoint: string
+[15;55Hg, proxy?: boolean | undefined, options?: RequestConfig 
+[15;55H | undefined) => Promise<T>'.
+  Types of parameters 'options' and 'proxy' are incompa
+[15;55Hatible.
+    Type 'boolean | undefined' is not assignable to typ
+[15;55Hpe 'RequestConfig | undefined'.
+      Type 'false' has no properties in common with typ
+[15;55Hpe 'RequestConfig'.
+src/apiClient.ts(52,3): error TS2322: Type '<T>(endpoin
+[15;55Hnt: string, proxy?: boolean | undefined, options?: Reque
+[15;55HestConfig | undefined, body?: any) => Promise<T>' is not
+[15;55Ht assignable to type '<T>(endpoint: string, options?: Re
+[15;55HequestConfig | undefined, body?: any) => Promise<T>'.   
+  Types of parameters 'proxy' and 'options' are incompa
+[15;55Hatible.
+    Type 'RequestConfig | undefined' is not assignable 
+[15;55H to type 'boolean | undefined'.
+      Type 'RequestConfig' is not assignable to type 'b
+[15;55Hboolean | undefined'.
+src/apiClient.ts(59,3): error TS2322: Type '<T>(endpoin
+[15;55Hnt: string, proxy?: boolean | undefined, options?: Reque
+[15;55HestConfig | undefined, body?: any) => Promise<T>' is not
+[15;55Ht assignable to type '<T>(endpoint: string, options?: Re
+[15;55HequestConfig | undefined, body?: any) => Promise<T>'.   
+  Types of parameters 'proxy' and 'options' are incompa
+[15;55Hatible.
+    Type 'RequestConfig | undefined' is not assignable 
+[15;55H to type 'boolean | undefined'.
+      Type 'RequestConfig' is not assignable to type 'b
+[15;55Hboolean | undefined'.
+src/apiClient.ts(66,3): error TS2322: Type '<T>(endpoin
+[15;55Hnt: string, proxy?: boolean | undefined, options?: Reque
+[15;55HestConfig | undefined) => Promise<T>' is not assignable 
+[15;55H to type '<T>(endpoint: string, options?: RequestConfig 
+[15;55H | undefined) => Promise<T>'.
+  Types of parameters 'proxy' and 'options' are incompa
+[15;55Hatible.
+    Type 'RequestConfig | undefined' is not assignable 
+[15;55H to type 'boolean | undefined'.
+      Type 'RequestConfig' is not assignable to type 'b
+[15;55Hboolean | undefined'.
+
+[31mDTS Build failed[m
+[31mRollupError: [plugin dts] src/apiClient.ts: Failed to c[m
+[31m[15;55Hcompile. Check the logs above.[m
+[31m    at getRollupError (C:\Users\PC\Documents\dephalabs\[m
+[31m[15;55H\celerfi-frontend-monorepo\node_modules\.pnpm\rollup@4.5[m
+[31m[15;55H52.4\node_modules\rollup\dist\shared\parseAst.js:285:41)[16;1H[m
+[31m    at Object.error (C:\Users\PC\Documents\dephalabs\ce[m
+[31m[15;55Helerfi-frontend-monorepo\node_modules\.pnpm\rollup@4.52.[m
+[31m[15;55H.4\node_modules\rollup\dist\shared\parseAst.js:281:42)  [m
+[31m    at Object.error (C:\Users\PC\Documents\dephalabs\ce[m
+[31m[15;55Helerfi-frontend-monorepo\node_modules\.pnpm\rollup@4.52.[m
+[31m[15;55H.4\node_modules\rollup\dist\shared\rollup.js:913:32)    [m
+[31m    at Object.error (C:\Users\PC\Documents\dephalabs\ce[m
+[31m[15;55Helerfi-frontend-monorepo\node_modules\.pnpm\rollup@4.52.[m
+[31m[15;55H.4\node_modules\rollup\dist\shared\rollup.js:22391:42)  [m
+[31m    at generateDtsFromTs (C:\Users\PC\Documents\dephala[m
+[31m[15;55Habs\celerfi-frontend-monorepo\node_modules\.pnpm\tsup@8.[m
+[31m[15;55H.5.0_jiti@2.6.1_postc_9f3f49ae15f00622d888b86a2cf752dd\n[m
+[31m[15;55Hnode_modules\tsup\dist\rollup.js:6376:22)[m
+[31m    at C:\Users\PC\Documents\dephalabs\celerfi-frontend[m
+[31m[15;55Hd-monorepo\node_modules\.pnpm\tsup@8.5.0_jiti@2.6.1_post[m
+[31m[15;55Htc_9f3f49ae15f00622d888b86a2cf752dd\node_modules\tsup\di[m
+[31m[15;55Hist\rollup.js:6383:59[m
+[31m    at _nullishCoalesce (C:\Users\PC\Documents\dephalab[m
+[31m[15;55Hbs\celerfi-frontend-monorepo\node_modules\.pnpm\tsup@8.5[m
+[31m[15;55H5.0_jiti@2.6.1_postc_9f3f49ae15f00622d888b86a2cf752dd\no[m
+[31m[15;55Hode_modules\tsup\dist\rollup.js:1:472)[m
+[31m    at Object.transform (C:\Users\PC\Documents\dephalab[m
+[31m[15;55Hbs\celerfi-frontend-monorepo\node_modules\.pnpm\tsup@8.5[m
+[31m[15;55H5.0_jiti@2.6.1_postc_9f3f49ae15f00622d888b86a2cf752dd\no[m
+[31m[15;55Hode_modules\tsup\dist\rollup.js:6383:18)[m
+[31m    at C:\Users\PC\Documents\dephalabs\celerfi-frontend[m
+[31m[15;55Hd-monorepo\node_modules\.pnpm\rollup@4.52.4\node_modules[m
+[31m[15;55Hs\rollup\dist\shared\rollup.js:3392:40[m
+[34mCLI [mChange detected: change src/apiClient.ts
+[34mDTS [mBuild start
+[34mCLI [mCleaning output folder
+[34mESM [mBuild start
+[34mCJS [mBuild start[K
+[32mCJS [m[1mdist\index.js     [32m[22m4.30 KB[m
+[32mCJS [m[1mdist\index.js.map [32m[22m11.08 KB[m
+[32mCJS [m⚡️ Build success in 123ms[K
+[32mESM [m[1mdist\index.mjs     [32m[22m4.19 KB[K[m
+[32mESM [m[1mdist\index.mjs.map [32m[22m11.08 KB[K[m
+[32mESM [m⚡️ Build success in 126ms[K
+src/apiClient.ts(46,3): error TS2322: Type '<T>(endpoin
+[15;55Hnt: string, options?: RequestConfig | undefined) => Prom
+[15;55Hmise<T>' is not assignable to type '<T>(endpoint: string
+[15;55Hg, proxy?: boolean | undefined, options?: RequestConfig 
+[15;55H | undefined) => Promise<T>'.
+  Types of parameters 'options' and 'proxy' are incompa
+[15;55Hatible.
+    Type 'boolean | undefined' is not assignable to typ
+[15;55Hpe 'RequestConfig | undefined'.
+      Type 'false' has no properties in common with typ
+[15;55Hpe 'RequestConfig'.
+src/apiClient.ts(59,3): error TS2322: Type '<T>(endpoin
+[15;55Hnt: string, proxy?: boolean | undefined, options?: Reque
+[15;55HestConfig | undefined, body?: any) => Promise<T>' is not
+[15;55Ht assignable to type '<T>(endpoint: string, options?: Re
+[15;55HequestConfig | undefined, body?: any) => Promise<T>'.   
+  Types of parameters 'proxy' and 'options' are incompa
+[15;55Hatible.
+    Type 'RequestConfig | undefined' is not assignable 
+[15;55H to type 'boolean | undefined'.
+      Type 'RequestConfig' is not assignable to type 'b
+[15;55Hboolean | undefined'.
+src/apiClient.ts(66,3): error TS2322: Type '<T>(endpoin
+[15;55Hnt: string, proxy?: boolean | undefined, options?: Reque
+[15;55HestConfig | undefined) => Promise<T>' is not assignable 
+[15;55H to type '<T>(endpoint: string, options?: RequestConfig 
+[15;55H | undefined) => Promise<T>'.
+  Types of parameters 'proxy' and 'options' are incompa
+[15;55Hatible.
+    Type 'RequestConfig | undefined' is not assignable 
+[15;55H to type 'boolean | undefined'.
+      Type 'RequestConfig' is not assignable to type 'b
+[15;55Hboolean | undefined'.
+
+[31mDTS Build failed[m
+[31mRollupError: [plugin dts] src/apiClient.ts: Failed to c[m
+[31m[15;55Hcompile. Check the logs above.[m
+[31m    at getRollupError (C:\Users\PC\Documents\dephalabs\[m
+[31m[15;55H\celerfi-frontend-monorepo\node_modules\.pnpm\rollup@4.5[m
+[31m[15;55H52.4\node_modules\rollup\dist\shared\parseAst.js:285:41)[16;1H[m
+[31m    at Object.error (C:\Users\PC\Documents\dephalabs\ce[m
+[31m[15;55Helerfi-frontend-monorepo\node_modules\.pnpm\rollup@4.52.[m
+[31m[15;55H.4\node_modules\rollup\dist\shared\parseAst.js:281:42)  [m
+[31m    at Object.error (C:\Users\PC\Documents\dephalabs\ce[m
+[31m[15;55Helerfi-frontend-monorepo\node_modules\.pnpm\rollup@4.52.[m
+[31m[15;55H.4\node_modules\rollup\dist\shared\rollup.js:913:32)    [m
+[31m    at Object.error (C:\Users\PC\Documents\dephalabs\ce[m
+[31m[15;55Helerfi-frontend-monorepo\node_modules\.pnpm\rollup@4.52.[m
+[31m[15;55H.4\node_modules\rollup\dist\shared\rollup.js:22391:42)  [m
+[31m    at generateDtsFromTs (C:\Users\PC\Documents\dephala[m
+[31m[15;55Habs\celerfi-frontend-monorepo\node_modules\.pnpm\tsup@8.[m
+[31m[15;55H.5.0_jiti@2.6.1_postc_9f3f49ae15f00622d888b86a2cf752dd\n[m
+[31m[15;55Hnode_modules\tsup\dist\rollup.js:6376:22)[m
+[31m    at C:\Users\PC\Documents\dephalabs\celerfi-frontend[m
+[31m[15;55Hd-monorepo\node_modules\.pnpm\tsup@8.5.0_jiti@2.6.1_post[m
+[31m[15;55Htc_9f3f49ae15f00622d888b86a2cf752dd\node_modules\tsup\di[m
+[31m[15;55Hist\rollup.js:6383:59[m
+[31m    at _nullishCoalesce (C:\Users\PC\Documents\dephalab[m
+[31m[15;55Hbs\celerfi-frontend-monorepo\node_modules\.pnpm\tsup@8.5[m
+[31m[15;55H5.0_jiti@2.6.1_postc_9f3f49ae15f00622d888b86a2cf752dd\no[m
+[31m[15;55Hode_modules\tsup\dist\rollup.js:1:472)[m
+[31m    at Object.transform (C:\Users\PC\Documents\dephalab[m
+[31m[15;55Hbs\celerfi-frontend-monorepo\node_modules\.pnpm\tsup@8.5[m
+[31m[15;55H5.0_jiti@2.6.1_postc_9f3f49ae15f00622d888b86a2cf752dd\no[m
+[31m[15;55Hode_modules\tsup\dist\rollup.js:6383:18)[m
+[31m    at C:\Users\PC\Documents\dephalabs\celerfi-frontend[m
+[31m[15;55Hd-monorepo\node_modules\.pnpm\rollup@4.52.4\node_modules[m
+[31m[15;55Hs\rollup\dist\shared\rollup.js:3392:40[m
+[34mCLI [mChange detected: change src/apiClient.ts
+[34mDTS [mBuild start
+[34mCLI [mCleaning output folder
+[34mESM [mBuild start
+[34mCJS [mBuild start[K
+[32mCJS [m[1mdist\index.js     [32m[22m4.29 KB[m
+[32mCJS [m[1mdist\index.js.map [32m[22m11.08 KB[K[m
+[32mCJS [m⚡️ Build success in 101ms
+[32mESM [m[1mdist\index.mjs     [32m[22m4.18 KB[K[m
+[32mESM [m[1mdist\index.mjs.map [32m[22m11.07 KB[K[m
+[32mESM [m⚡️ Build success in 112ms[K
+[34mCLI [mChange detected: change src/apiClient.ts
+[34mCLI [mCleaning output folder
+[34mESM [mBuild start
+[34mCJS [mBuild start[K
+src/apiClient.ts(46,3): error TS2322: Type '<T>(endpoin
+[15;55Hnt: string, options?: RequestConfig | undefined) => Prom
+[15;55Hmise<T>' is not assignable to type '<T>(endpoint: string
+[15;55Hg, proxy?: boolean | undefined, options?: RequestConfig 
+[15;55H | undefined) => Promise<T>'.
+  Types of parameters 'options' and 'proxy' are incompa
+[15;55Hatible.
+    Type 'boolean | undefined' is not assignable to typ
+[15;55Hpe 'RequestConfig | undefined'.
+      Type 'false' has no properties in common with typ
+[15;55Hpe 'RequestConfig'.
+src/apiClient.ts(66,3): error TS2322: Type '<T>(endpoin
+[15;55Hnt: string, proxy?: boolean | undefined, options?: Reque
+[15;55HestConfig | undefined) => Promise<T>' is not assignable 
+[15;55H to type '<T>(endpoint: string, options?: RequestConfig 
+[15;55H | undefined) => Promise<T>'.
+  Types of parameters 'proxy' and 'options' are incompa
+[15;55Hatible.
+    Type 'RequestConfig | undefined' is not assignable 
+[15;55H to type 'boolean | undefined'.
+      Type 'RequestConfig' is not assignable to type 'b
+[15;55Hboolean | undefined'.
+
+[32mCJS [m[1mdist\index.js     [32m[22m4.29 KB[m
+[32mCJS [m[1mdist\index.js.map [32m[22m11.07 KB[K[m
+[32mCJS [m⚡️ Build success in 131ms[K
+[32mESM [m[1mdist\index.mjs     [32m[22m4.17 KB[K[m
+[32mESM [m[1mdist\index.mjs.map [32m[22m11.07 KB[K[m
+[32mESM [m⚡️ Build success in 136ms[K
+[31mDTS Build failed[m
+[31mRollupError: [plugin dts] src/apiClient.ts: Failed to c[m
+[31m[15;55Hcompile. Check the logs above.[m
+[31m    at getRollupError (C:\Users\PC\Documents\dephalabs\[m
+[31m[15;55H\celerfi-frontend-monorepo\node_modules\.pnpm\rollup@4.5[m
+[31m[15;55H52.4\node_modules\rollup\dist\shared\parseAst.js:285:41)[16;1H[m
+[31m    at Object.error (C:\Users\PC\Documents\dephalabs\ce[m
+[31m[15;55Helerfi-frontend-monorepo\node_modules\.pnpm\rollup@4.52.[m
+[31m[15;55H.4\node_modules\rollup\dist\shared\parseAst.js:281:42)  [m
+[31m    at Object.error (C:\Users\PC\Documents\dephalabs\ce[m
+[31m[15;55Helerfi-frontend-monorepo\node_modules\.pnpm\rollup@4.52.[m
+[31m[15;55H.4\node_modules\rollup\dist\shared\rollup.js:913:32)    [m
+[31m    at Object.error (C:\Users\PC\Documents\dephalabs\ce[m
+[31m[15;55Helerfi-frontend-monorepo\node_modules\.pnpm\rollup@4.52.[m
+[31m[15;55H.4\node_modules\rollup\dist\shared\rollup.js:22391:42)  [m
+[31m    at generateDtsFromTs (C:\Users\PC\Documents\dephala[m
+[31m[15;55Habs\celerfi-frontend-monorepo\node_modules\.pnpm\tsup@8.[m
+[31m[15;55H.5.0_jiti@2.6.1_postc_9f3f49ae15f00622d888b86a2cf752dd\n[m
+[31m[15;55Hnode_modules\tsup\dist\rollup.js:6376:22)[m
+[31m    at C:\Users\PC\Documents\dephalabs\celerfi-frontend[m
+[31m[15;55Hd-monorepo\node_modules\.pnpm\tsup@8.5.0_jiti@2.6.1_post[m
+[31m[15;55Htc_9f3f49ae15f00622d888b86a2cf752dd\node_modules\tsup\di[m
+[31m[15;55Hist\rollup.js:6383:59[m
+[31m    at _nullishCoalesce (C:\Users\PC\Documents\dephalab[m
+[31m[15;55Hbs\celerfi-frontend-monorepo\node_modules\.pnpm\tsup@8.5[m
+[31m[15;55H5.0_jiti@2.6.1_postc_9f3f49ae15f00622d888b86a2cf752dd\no[m
+[31m[15;55Hode_modules\tsup\dist\rollup.js:1:472)[m
+[31m    at Object.transform (C:\Users\PC\Documents\dephalab[m
+[31m[15;55Hbs\celerfi-frontend-monorepo\node_modules\.pnpm\tsup@8.5[m
+[31m[15;55H5.0_jiti@2.6.1_postc_9f3f49ae15f00622d888b86a2cf752dd\no[m
+[31m[15;55Hode_modules\tsup\dist\rollup.js:6383:18)[m
+[31m    at C:\Users\PC\Documents\dephalabs\celerfi-frontend[m
+[31m[15;55Hd-monorepo\node_modules\.pnpm\rollup@4.52.4\node_modules[m
+[31m[15;55Hs\rollup\dist\shared\rollup.js:3392:40[m
+[34mDTS [mBuild start[K
+src/apiClient.ts(46,3): error TS2322: Type '<T>(endpoin
+[15;55Hnt: string, options?: RequestConfig | undefined) => Prom
+[15;55Hmise<T>' is not assignable to type '<T>(endpoint: string
+[15;55Hg, proxy?: boolean | undefined, options?: RequestConfig 
+[15;55H | undefined) => Promise<T>'.
+  Types of parameters 'options' and 'proxy' are incompa
+[15;55Hatible.
+    Type 'boolean | undefined' is not assignable to typ
+[15;55Hpe 'RequestConfig | undefined'.
+      Type 'false' has no properties in common with typ
+[15;55Hpe 'RequestConfig'.
+
+[31mDTS Build failed[m
+[31mRollupError: [plugin dts] src/apiClient.ts: Failed to c[m
+[31m[15;55Hcompile. Check the logs above.[m
+[31m    at getRollupError (C:\Users\PC\Documents\dephalabs\[m
+[31m[15;55H\celerfi-frontend-monorepo\node_modules\.pnpm\rollup@4.5[m
+[31m[15;55H52.4\node_modules\rollup\dist\shared\parseAst.js:285:41)[16;1H[m
+[31m    at Object.error (C:\Users\PC\Documents\dephalabs\ce[m
+[31m[15;55Helerfi-frontend-monorepo\node_modules\.pnpm\rollup@4.52.[m
+[31m[15;55H.4\node_modules\rollup\dist\shared\parseAst.js:281:42)  [m
+[31m    at Object.error (C:\Users\PC\Documents\dephalabs\ce[m
+[31m[15;55Helerfi-frontend-monorepo\node_modules\.pnpm\rollup@4.52.[m
+[31m[15;55H.4\node_modules\rollup\dist\shared\rollup.js:913:32)    [m
+[31m    at Object.error (C:\Users\PC\Documents\dephalabs\ce[m
+[31m[15;55Helerfi-frontend-monorepo\node_modules\.pnpm\rollup@4.52.[m
+[31m[15;55H.4\node_modules\rollup\dist\shared\rollup.js:22391:42)  [m
+[31m    at generateDtsFromTs (C:\Users\PC\Documents\dephala[m
+[31m[15;55Habs\celerfi-frontend-monorepo\node_modules\.pnpm\tsup@8.[m
+[31m[15;55H.5.0_jiti@2.6.1_postc_9f3f49ae15f00622d888b86a2cf752dd\n[m
+[31m[15;55Hnode_modules\tsup\dist\rollup.js:6376:22)[m
+[31m    at C:\Users\PC\Documents\dephalabs\celerfi-frontend[m
+[31m[15;55Hd-monorepo\node_modules\.pnpm\tsup@8.5.0_jiti@2.6.1_post[m
+[31m[15;55Htc_9f3f49ae15f00622d888b86a2cf752dd\node_modules\tsup\di[m
+[31m[15;55Hist\rollup.js:6383:59[m
+[31m    at _nullishCoalesce (C:\Users\PC\Documents\dephalab[m
+[31m[15;55Hbs\celerfi-frontend-monorepo\node_modules\.pnpm\tsup@8.5[m
+[31m[15;55H5.0_jiti@2.6.1_postc_9f3f49ae15f00622d888b86a2cf752dd\no[m
+[31m[15;55Hode_modules\tsup\dist\rollup.js:1:472)[m
+[31m    at Object.transform (C:\Users\PC\Documents\dephalab[m
+[31m[15;55Hbs\celerfi-frontend-monorepo\node_modules\.pnpm\tsup@8.5[m
+[31m[15;55H5.0_jiti@2.6.1_postc_9f3f49ae15f00622d888b86a2cf752dd\no[m
+[31m[15;55Hode_modules\tsup\dist\rollup.js:6383:18)[m
+[31m    at C:\Users\PC\Documents\dephalabs\celerfi-frontend[m
+[31m[15;55Hd-monorepo\node_modules\.pnpm\rollup@4.52.4\node_modules[m
+[31m[15;55Hs\rollup\dist\shared\rollup.js:3392:40[m
+[34mCLI [mChange detected: change src/types.ts
+[34mDTS [mBuild start
+[34mCLI [mCleaning output folder
+[34mESM [mBuild start
+[34mCJS [mBuild start[K
+[32mCJS [m[1mdist\index.js     [32m[22m4.29 KB[m
+[32mCJS [m[1mdist\index.js.map [32m[22m11.07 KB[m
+[32mCJS [m⚡️ Build success in 109ms[K
+[32mESM [m[1mdist\index.mjs     [32m[22m4.17 KB[K[m
+[32mESM [m[1mdist\index.mjs.map [32m[22m11.07 KB[K[m
+[32mESM [m⚡️ Build success in 111ms[K
+[32mDTS [m⚡️ Build success in 2733ms

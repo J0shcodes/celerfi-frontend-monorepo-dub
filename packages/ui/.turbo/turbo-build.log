@@ -1,0 +1,24 @@
+[?9001h[?1004h[?25l[2J[m[H]0;C:\WINDOWS\system32\cmd.exe [?25h[?25l
+> @celerfi/ui@1.0.0 build C:\Users\PC\Documents\dephalabs\celerfi-frontend-monorepo\packages\ui
+> pnpm clean && tsup src/index.ts --dts[6;1H[?25h[?25l
+> @celerfi/ui@1.0.0 clean C:\Users\PC\Documents\dephalabs\celerfi-frontend-monorepo\packages\ui
+> rimraf dist[11;1H[?25h[34mCLI [mBuilding entry: src/index.ts
+[34mCLI [mUsing tsconfig: tsconfig.json[34m
+CLI [mtsup v8.5.0
+[34mCLI [mUsing tsup config: C:\Users\PC\Documents\dephalabs\c
+[12;56Hcelerfi-frontend-monorepo\packages\ui\tsup.config.ts     
+[34mCLI [mTarget: es2020
+[34mCLI [mCleaning output folder
+[34mCJS [mBuild start[K
+[34mESM [mBuild start[K
+[34mDTS [mBuild start
+[32mDTS [m⚡️ Build success in 8244ms
+[32mDTS [m[1mdist\index.d.ts  [32m[22m2.40 KB[m
+[32mDTS [m[1mdist\index.d.mts [32m[22m2.40 KB[K[m
+[32mCJS [m[1mdist\index.js     [32m[22m178.10 KB[m
+[32mCJS [m[1mdist\index.js.map [32m[22m391.09 KB[m
+[32mCJS [m⚡️ Build success in 14464ms[K
+[32mESM [m[1mdist\index.mjs     [32m[22m173.53 KB[m
+[32mESM [m[1mdist\index.mjs.map [32m[22m391.34 KB[m
+[32mESM [m⚡️ Build success in 14687ms[K
+[?9001l[?1004l

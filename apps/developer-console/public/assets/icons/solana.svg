@@ -1,0 +1,26 @@
+<svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="0.625" y="0.625" width="24.75" height="24.75" rx="12.375" fill="#121212"/>
+<rect x="0.625" y="0.625" width="24.75" height="24.75" rx="12.375" stroke="#262626" stroke-width="0.75"/>
+<g clip-path="url(#clip0_6390_28349)">
+<path d="M9.96625 8.11657C10.0322 8.05068 10.1216 8.01367 10.2148 8.01367H18.8156C18.9723 8.01367 19.0507 8.20313 18.9399 8.31388L17.2404 10.012C17.1745 10.0779 17.0851 10.1149 16.9918 10.1149H8.39102C8.23434 10.1149 8.15591 9.92546 8.26674 9.81472L9.96625 8.11657Z" fill="url(#paint0_linear_6390_28349)"/>
+<path d="M17.2404 11.5658C17.1745 11.4999 17.0851 11.4629 16.9918 11.4629H8.39102C8.23434 11.4629 8.15591 11.6523 8.26674 11.7631L9.96625 13.4612C10.0322 13.5271 10.1216 13.5641 10.2148 13.5641H18.8156C18.9723 13.5641 19.0507 13.3747 18.9399 13.2639L17.2404 11.5658Z" fill="url(#paint1_linear_6390_28349)"/>
+<path d="M9.96625 15.0155C10.0322 14.9496 10.1216 14.9126 10.2148 14.9126H18.8156C18.9723 14.9126 19.0507 15.1021 18.9399 15.2128L17.2404 16.911C17.1745 16.9769 17.0851 17.0138 16.9918 17.0138H8.39102C8.23434 17.0138 8.15591 16.8244 8.26674 16.7137L9.96625 15.0155Z" fill="url(#paint2_linear_6390_28349)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_6390_28349" x1="15.5007" y1="5.69705" x2="9.54821" y2="17.0985" gradientUnits="userSpaceOnUse">
+<stop stop-color="#00FFA3"/>
+<stop offset="1" stop-color="#DC1FFF"/>
+</linearGradient>
+<linearGradient id="paint1_linear_6390_28349" x1="15.5007" y1="5.99437" x2="9.54821" y2="17.3958" gradientUnits="userSpaceOnUse">
+<stop stop-color="#00FFA3"/>
+<stop offset="1" stop-color="#DC1FFF"/>
+</linearGradient>
+<linearGradient id="paint2_linear_6390_28349" x1="15.5007" y1="6.25181" x2="9.54821" y2="17.6532" gradientUnits="userSpaceOnUse">
+<stop stop-color="#00FFA3"/>
+<stop offset="1" stop-color="#DC1FFF"/>
+</linearGradient>
+<clipPath id="clip0_6390_28349">
+<rect width="10.785" height="9" fill="white" transform="translate(8.21484 8.01367)"/>
+</clipPath>
+</defs>
+</svg>

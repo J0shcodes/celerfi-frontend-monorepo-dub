@@ -1,37 +1,48 @@
 {
-  "name": "@celerfi/ui",
+  "name": "@celerfi-frontend-monorepo/ui",
+  "private": true,
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "dist/index.ts",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
   "scripts": {
-    "build": "tsc --build",
-    "type-check": "tsc --noEmit",
-    "dev": "tsc --build --watch"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "tsup src/index.tsx --dts --format cjs,esm",
+    "dev": "tsup src/index.tsx --dts --format cjs,esm --watch"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "packageManager": "pnpm@10.11.1",
-  "devDependencies": {
-    "@tailwindcss/postcss": "catalog:",
-    "@types/react": "catalog:",
-    "react": "catalog:",
-    "react-dom": "catalog:",
-    "tailwindcss": "catalog:",
-    "tsup": "^8.5.0",
-    "typescript": "catalog:"
-  },
   "peerDependencies": {
-    "@radix-ui/react-slot": "catalog:",
-    "radix-ui": "catalog:",
-    "react": "catalog:",
-    "react-dom": "catalog:",
-    "tailwindcss": "catalog:"
+    "@radix-ui/react-slot": "^1.2.3",
+    "radix-ui": "^1.4.3",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "tailwindcss": "^4.1.12"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "tailwind-merge": "^3.3.1",
     "tailwind-variants": "^3.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.12",
+    "@types/react": "^19.1.12",
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.6",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "tailwindcss": "^4.1.12",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.2"
   }
 }

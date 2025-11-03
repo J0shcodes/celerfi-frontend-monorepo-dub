@@ -13,6 +13,11 @@
     // "resolveJsonModule": true,
     // "isolatedModules": true,
     // "jsx": "preserve",
+    "jsx": "preserve",
+    "types": [
+      "vitest/globals",
+      "@testing-library/jest-dom"
+    ],
     "incremental": true,
     "tsBuildInfoFile": "./.tsbuildinfo",
     "baseUrl": ".",
@@ -22,15 +27,35 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"],
-      "@/components/*": ["./src/components/*"],
-      "@/lib/*": ["./src/lib/*"],
-      "@/app/*": ["./src/app/*"],
-
+      "@/*": [
+        "./src/*"
+      ],
+      "@/components/*": [
+        "./src/components/*"
+      ],
+      "@/lib/*": [
+        "./src/lib/*"
+      ],
+      "@/app/*": [
+        "./src/app/*"
+      ],
       // Inherit monorepo packages from root
-      "@celerfi-frontend-monorepo/*": ["../../packages/*/src", "../../libs/*/src"]
-    }
+      "@celerfi-frontend-monorepo/*": [
+        "../../packages/*/src",
+        "../../libs/*/src"
+      ]
+    },
+    "noEmit": true
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
-  "exclude": ["node_modules", ".next", "out"]
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    ".next",
+    "out"
+  ]
 }
